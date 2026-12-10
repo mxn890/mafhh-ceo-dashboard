@@ -1,2 +1,1 @@
-import { NextResponse } from 'next/server';
-export async function POST(){const r=NextResponse.json({ok:true});r.cookies.set('mafhh_demo_auth','',{httpOnly:true,path:'/',maxAge:0});return r;}
+import {NextResponse} from 'next/server';import {clearAuthCookie} from '@/app/lib/auth/jwt';export async function POST(){await clearAuthCookie();return NextResponse.json({ok:true});}

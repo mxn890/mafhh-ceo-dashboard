@@ -1,0 +1,1 @@
+import {NextResponse} from 'next/server';import {getSession} from '@/app/lib/auth/jwt';export const dynamic='force-dynamic';export async function GET(){return NextResponse.json({authenticated:!!(await getSession())},{headers:{'Cache-Control':'no-store'}});}
